@@ -172,6 +172,11 @@ final class Cli
                 $problems[] = "{$exercise->name}: the untouched exercise "
                     . ($original->passed ? 'already passes' : 'should pass but fails');
             }
+
+            $problem = $this->checksProblem($exercise);
+            if ($problem !== null) {
+                $problems[] = "{$exercise->name}: $problem";
+            }
         }
 
         foreach ($problems as $problem) {
@@ -182,6 +187,28 @@ final class Cli
         }
 
         return $problems === [] ? 0 : 1;
+    }
+
+    /**
+     * The checks are the learner's contract: a solution that passes only
+     * because its checks were changed proves nothing.
+     */
+    private function checksProblem(Exercise $exercise): ?string
+    {
+        $marker = '// ---- checks: no need to change anything below this line ----';
+        $original = strstr((string) file_get_contents($exercise->originalPath()), $marker);
+        if ($original === false) {
+            return 'the original has no checks line';
+        }
+
+        $solution = is_file($exercise->solutionPath())
+            ? strstr((string) file_get_contents($exercise->solutionPath()), $marker)
+            : false;
+        if ($solution !== $original) {
+            return 'the checks in the solution differ from the original';
+        }
+
+        return null;
     }
 
     private function help(): int

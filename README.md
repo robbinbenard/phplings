@@ -6,7 +6,9 @@ file with something broken or missing. You fix it, phplings checks it.
 
 ## Requirements
 
-PHP 8.2 or newer on macOS or Linux (WSL works too). No Composer, no dependencies.
+PHP 8.2 or newer on macOS or Linux (WSL works too), with the mbstring
+extension, which nearly every PHP install includes (`php -m | grep mbstring`).
+No Composer, no other dependencies.
 
 ## Getting started
 
@@ -55,22 +57,26 @@ Stuck? Press `h` for a hint. A worked solution for every exercise is in
 
 ## Topics
 
-| Directory         | Subject                                                  |
-|-------------------|----------------------------------------------------------|
-| `00_intro`        | how phplings works, syntax errors                        |
-| `01_variables`    | variables, constants, references, `??`                   |
-| `02_types`        | `===`, strict types, nullable types, int and float       |
-| `03_strings`      | quotes, string functions, `sprintf`                      |
-| `04_arrays`       | lists, maps, map/filter, destructuring, sorting          |
-| `05_control_flow` | `match`, loops                                           |
-| `06_functions`    | defaults, named arguments, variadics, closures           |
-| `07_classes`      | constructor promotion, visibility, static, readonly      |
-| `08_oop`          | interfaces, abstract classes, traits, late static binding|
-| `09_enums`        | backed enums, enum methods                               |
-| `10_errors`       | try/catch, custom exceptions, `finally`                  |
-| `11_modern_php`   | nullsafe, generators, JSON, `DateTimeImmutable`          |
-| `12_namespaces`   | namespaces and `use`                                     |
-| `13_quiz`         | everything together                                      |
+In the order you meet them:
+
+| Directory         | Subject                                                               |
+|-------------------|-----------------------------------------------------------------------|
+| `00_intro`        | how phplings works, syntax errors                                     |
+| `01_variables`    | variables, constants, arithmetic operators, `??`                      |
+| `02_types`        | `===`, strict types, nullable and union types, truthiness, floats     |
+| `03_control_flow` | `if`/`elseif`, `match`, `while`, `foreach`, `break`/`continue`        |
+| `04_functions`    | defaults, named arguments, variadics, references, closures            |
+| `05_strings`      | quotes, concatenation, string functions, `sprintf`, multibyte         |
+| `06_arrays`       | lists, maps, `isset`/`unset`, map/filter, destructuring, sorting      |
+| `quizzes`         | quiz1: functions, strings and arrays together                         |
+| `07_classes`      | constructor promotion, visibility, static, readonly, `__toString`, `?->` |
+| `08_oop`          | interfaces, abstract classes, `parent::`, traits, late static binding |
+| `09_enums`        | backed enums, enum methods                                            |
+| `10_errors`       | try/catch, custom exceptions, `finally`, `Error` vs `Exception`, chaining |
+| `quizzes`         | quiz2: classes and exceptions together                                |
+| `11_stdlib`       | JSON, `DateTimeImmutable`, generators                                 |
+| `12_namespaces`   | namespaces, `use` and aliases                                         |
+| `quizzes`         | quiz3: everything together                                            |
 
 ## Adding an exercise
 
@@ -79,5 +85,10 @@ Stuck? Press `h` for a hint. A worked solution for every exercise is in
 2. Put the fixed version in `solutions/<dir>/<name>.php`.
 3. Add an entry with `name`, `dir` and `hint` to `info.json`. The order in that
    file is the order of the exercises.
-4. Run `./phplings dev-check`. It verifies that every solution passes and that
-   every untouched exercise fails.
+4. Run `./phplings dev-check`. It verifies that every solution passes, that
+   every untouched exercise fails, and that the checks below the
+   `// ---- checks` line are the same in the exercise and its solution.
+
+Write checks that the obvious shortcut cannot pass: test a function with more
+than one input rather than one hardcoded value, and assert that inputs the
+learner should leave alone are unchanged.

@@ -24,7 +24,7 @@
         {
             "name": "variables3",
             "dir": "01_variables",
-            "hint": "Arrays are copied on assignment. `$b = &$a;` makes $b another name for the same value."
+            "hint": "intdiv($seconds, 3600) gives the whole hours. $seconds % 3600 is what is left after taking those out; intdiv() that by 60 for the minutes. The leftover seconds are $seconds % 60. Plain `/` would give floats like 1.03."
         },
         {
             "name": "variables4",
@@ -49,87 +49,147 @@
         {
             "name": "types4",
             "dir": "02_types",
-            "hint": "`/` gives a float when the division is not exact. Round up with ceil(), which also returns a float, and cast the result: `(int) ceil(...)`."
+            "hint": "The return type comes after the colon: `): int`. Write a union type there that allows both: `): int|float`."
         },
         {
-            "name": "strings1",
-            "dir": "03_strings",
-            "hint": "Variables are only interpolated inside double quotes. Single-quoted strings are literal."
+            "name": "types5",
+            "dir": "02_types",
+            "hint": "'0' is falsy, so `if ($value)` treats it like an empty field. Compare with exactly what you mean: `return $value !== '';`."
         },
         {
-            "name": "strings2",
-            "dir": "03_strings",
-            "hint": "You need three functions: trim() removes surrounding whitespace, strtolower() lowercases, and str_replace(' ', '-', ...) swaps the spaces."
+            "name": "types6",
+            "dir": "02_types",
+            "hint": "Round to the nearest whole number before casting: `(int) round($euros * 100)`. round() returns a float, hence the cast."
         },
         {
-            "name": "strings3",
-            "dir": "03_strings",
-            "hint": "%s is a string placeholder, %d an integer and %.2f a float with two decimals. The format you need is '%s: EUR %.2f'."
+            "name": "if1",
+            "dir": "03_control_flow",
+            "hint": "50 euro is 5000 cents, and \"50 euro or more\" includes 5000 itself: use `>=`. Then add `elseif ($orderCents >= 2000) { return 295; }` before the final case."
         },
         {
-            "name": "strings4",
-            "dir": "03_strings",
-            "hint": "strpos() returns a position (an int, possibly 0) or false, never true. PHP 8 added str_starts_with(), str_ends_with() and str_contains(), which return a bool."
-        },
-        {
-            "name": "arrays1",
-            "dir": "04_arrays",
-            "hint": "`$array[] = $value;` appends to the end of an array."
-        },
-        {
-            "name": "arrays2",
-            "dir": "04_arrays",
-            "hint": "foreach can give you the key as well: `foreach ($array as $key => $value)`."
-        },
-        {
-            "name": "arrays3",
-            "dir": "04_arrays",
-            "hint": "array_filter() keeps the elements for which the callback returns true, but it also keeps their original keys. Wrap it in array_values() to get a clean list, then array_map()."
-        },
-        {
-            "name": "arrays4",
-            "dir": "04_arrays",
-            "hint": "Destructure with `[$x, $y] = $point;`. Inside an array literal, `...$array` unpacks all elements of $array in place."
-        },
-        {
-            "name": "arrays5",
-            "dir": "04_arrays",
-            "hint": "The callback must return a negative number, zero or a positive number. The spaceship operator does exactly that: `$a['age'] <=> $b['age']`."
+            "name": "if2",
+            "dir": "03_control_flow",
+            "hint": "The first condition that matches wins. 15 is divisible by 3, so it never reaches the check for 15. Test the most specific case first."
         },
         {
             "name": "match1",
-            "dir": "05_control_flow",
+            "dir": "03_control_flow",
             "hint": "Unlike switch, match throws an UnhandledMatchError when no arm matches. Add a `default => ...` arm."
         },
         {
             "name": "loops1",
-            "dir": "05_control_flow",
-            "hint": "The first condition that matches wins. 15 is divisible by 3, so it never reaches the check for 15. Test the most specific case first."
+            "dir": "03_control_flow",
+            "hint": "`while ($balance < $cents * 2) { ... }`. Inside the loop: `$balance += intdiv($balance * $percent, 100);` and `$years++;`."
         },
         {
             "name": "loops2",
-            "dir": "05_control_flow",
+            "dir": "03_control_flow",
+            "hint": "Before adding, `if ($reading < 0) { continue; }` and `if ($reading === 0) { break; }`."
+        },
+        {
+            "name": "loops3",
+            "dir": "03_control_flow",
             "hint": "Loop by reference: `foreach ($prices as &$price)`. Afterwards $price still points at the last element, so it is good practice to `unset($price);` after the loop."
         },
         {
             "name": "functions1",
-            "dir": "06_functions",
+            "dir": "04_functions",
             "hint": "Give the parameter a default value: `string $greeting = 'Hello'`."
         },
         {
             "name": "functions2",
-            "dir": "06_functions",
+            "dir": "04_functions",
             "hint": "`int ...$numbers` collects all remaining arguments into an array of ints."
         },
         {
             "name": "functions3",
-            "dir": "06_functions",
-            "hint": "An anonymous `function` has its own scope. Import outside variables with `function (int $n) use ($factor): int { ... }`."
+            "dir": "04_functions",
+            "hint": "Change the parameter to `array &$tags`. Nothing else has to change, not even the calls."
         },
         {
             "name": "functions4",
-            "dir": "06_functions",
+            "dir": "04_functions",
+            "hint": "An anonymous `function` has its own scope. Import outside variables with `function (int $n) use ($factor): int { ... }`."
+        },
+        {
+            "name": "functions5",
+            "dir": "04_functions",
             "hint": "`strtoupper(...)` (with three literal dots) creates a Closure from the function. For the second one, an arrow function captures outside variables automatically: fn (int $p): int => ..."
+        },
+        {
+            "name": "strings1",
+            "dir": "05_strings",
+            "hint": "Variables are only interpolated inside double quotes. Single-quoted strings are taken literally."
+        },
+        {
+            "name": "strings2",
+            "dir": "05_strings",
+            "hint": "Replace each `+` with `.` in full_name(). In the loop, `.=` appends to $list instead of overwriting it."
+        },
+        {
+            "name": "strings3",
+            "dir": "05_strings",
+            "hint": "You need three functions: trim() removes surrounding whitespace, strtolower() lowercases, and str_replace(' ', '-', ...) swaps the spaces."
+        },
+        {
+            "name": "strings4",
+            "dir": "05_strings",
+            "hint": "%s is a string placeholder, %d an integer and %.2f a float with two decimals. The format you need is '%s: EUR %.2f'."
+        },
+        {
+            "name": "strings5",
+            "dir": "05_strings",
+            "hint": "strpos() returns a position (an int, possibly 0) or false, never true. PHP 8 added str_starts_with(), str_ends_with() and str_contains(), which return a bool."
+        },
+        {
+            "name": "strings6",
+            "dir": "05_strings",
+            "hint": "Swap strlen() for mb_strlen() and substr() for mb_substr(). They take the same arguments."
+        },
+        {
+            "name": "arrays1",
+            "dir": "06_arrays",
+            "hint": "`$array[] = $value;` appends to the end of an array."
+        },
+        {
+            "name": "arrays2",
+            "dir": "06_arrays",
+            "hint": "foreach can give you the key as well: `foreach ($array as $key => $value)`."
+        },
+        {
+            "name": "arrays3",
+            "dir": "06_arrays",
+            "hint": "array_key_exists($key, $profile) is true for a key whose value is null; isset() is not. Remove a key with `unset($profile['theme']);`."
+        },
+        {
+            "name": "arrays4",
+            "dir": "06_arrays",
+            "hint": "explode(',', $input), implode(', ', $tags) and in_array($tag, $tags, true). The separator comes first in explode() and implode(); in in_array() the value you look for comes first."
+        },
+        {
+            "name": "arrays5",
+            "dir": "06_arrays",
+            "hint": "array_filter() keeps the elements for which the callback returns true, but it also keeps their original keys. Wrap it in array_values() to get a clean list, then array_map()."
+        },
+        {
+            "name": "arrays6",
+            "dir": "06_arrays",
+            "hint": "Destructure with `[$x, $y] = $point;`. Inside an array literal, `...$array` unpacks all elements of $array in place."
+        },
+        {
+            "name": "arrays7",
+            "dir": "06_arrays",
+            "hint": "asort() sorts by value and keeps the keys. ksort() sorts by key. Neither returns the sorted array, so don't assign their result: just call them."
+        },
+        {
+            "name": "arrays8",
+            "dir": "06_arrays",
+            "hint": "The callback must return a negative number, zero or a positive number. The spaceship operator does exactly that: `$a['age'] <=> $b['age']`."
+        },
+        {
+            "name": "quiz1",
+            "dir": "quizzes",
+            "hint": "ksort() first. Then `foreach ($lines as $product => [$cents, $quantity])`, `continue` when the quantity is 0, keep a running total in cents and append each line with `.=` and sprintf(\"%s: %d x %.2f = %.2f\\n\", ...). Add the total line after the loop."
         },
         {
             "name": "classes1",
@@ -152,6 +212,16 @@
             "hint": "A readonly property can only be set once, in the constructor. Don't change the object: return a new one, `new Money($this->cents + $other->cents)`."
         },
         {
+            "name": "classes5",
+            "dir": "07_classes",
+            "hint": "`public const SYMBOL = '€';` and `public function __toString(): string { return self::SYMBOL . sprintf('%.2f', $this->cents / 100); }`."
+        },
+        {
+            "name": "nullsafe1",
+            "dir": "07_classes",
+            "hint": "`?->` stops and gives null as soon as the left side is null: `$user?->address?->city`."
+        },
+        {
             "name": "interfaces1",
             "dir": "08_oop",
             "hint": "A class has to declare it: `final class Circle implements Shape`. Having the right methods is not enough."
@@ -160,6 +230,11 @@
             "name": "inheritance1",
             "dir": "08_oop",
             "hint": "Dog must implement every abstract method of Animal: add `public function sound(): string { return 'Woof'; }`."
+        },
+        {
+            "name": "inheritance2",
+            "dir": "08_oop",
+            "hint": "In the constructor: `parent::__construct($name, $salary);`. In describe(): `return parent::describe() . \", manages {$this->reports} people\";`."
         },
         {
             "name": "traits1",
@@ -197,24 +272,34 @@
             "hint": "`try { ... } finally { ... }`: the finally block runs whether the try block returns normally or throws."
         },
         {
-            "name": "nullsafe1",
-            "dir": "11_modern_php",
-            "hint": "`?->` stops and gives null as soon as the left side is null: `$user?->address?->city`."
+            "name": "exceptions4",
+            "dir": "10_errors",
+            "hint": "intdiv() by zero throws a DivisionByZeroError, which is an Error and not an Exception. Catch exactly the two failures you expect: `catch (InvalidArgumentException | DivisionByZeroError)`. Catching Throwable would pass too, but it also hides real bugs."
         },
         {
-            "name": "generators1",
-            "dir": "11_modern_php",
-            "hint": "A function that contains `yield` becomes a generator. Loop from $from down to 1 and `yield $i;` each time. Remove the `return []`."
+            "name": "exceptions5",
+            "dir": "10_errors",
+            "hint": "Pass the caught exception on: `throw new InvalidDeadline(\"...\", previous: $e);`."
+        },
+        {
+            "name": "quiz2",
+            "dir": "quizzes",
+            "hint": "subtotal(): cents * quantity. add(): throw an InvalidArgumentException when $quantity < 1; if $this->items[$name] already exists, add its quantity to the new one. total(): array_sum() over array_map() of the subtotals. names(): array_keys(), then sort() (which sorts in place)."
         },
         {
             "name": "json1",
-            "dir": "11_modern_php",
+            "dir": "11_stdlib",
             "hint": "json_decode() gives objects and returns null on invalid input unless you tell it otherwise: `json_decode($json, true, flags: JSON_THROW_ON_ERROR)`."
         },
         {
             "name": "datetime1",
-            "dir": "11_modern_php",
+            "dir": "11_stdlib",
             "hint": "DateTimeImmutable never changes: modify() returns a new object. Return that one."
+        },
+        {
+            "name": "generators1",
+            "dir": "11_stdlib",
+            "hint": "A function that contains `yield` becomes a generator. Loop from $from down to 1 and `yield $i;` each time. Remove the `return []`."
         },
         {
             "name": "namespaces1",
@@ -222,9 +307,14 @@
             "hint": "Import the class at the top of the second block with `use App\\Billing\\Invoice;`, or write the full name: `new \\App\\Billing\\Invoice(...)`."
         },
         {
-            "name": "quiz1",
-            "dir": "13_quiz",
-            "hint": "subtotal(): cents * quantity. add(): throw an InvalidArgumentException when $quantity < 1; if $this->items[$name] already exists, add its quantity to the new one. total(): array_sum() over array_map() of the subtotals. names(): array_keys(), then sort() (which sorts in place)."
+            "name": "namespaces2",
+            "dir": "12_namespaces",
+            "hint": "`use App\\Legacy\\Invoice as LegacyInvoice;`"
+        },
+        {
+            "name": "quiz3",
+            "dir": "quizzes",
+            "hint": "OrderStatus::from() throws a ValueError for an unknown status. Decode with `json_decode($json, true, flags: JSON_THROW_ON_ERROR)`, build the orders with array_map(), and put it all in one try with `catch (JsonException | ValueError $e)`; rethrow with `previous: $e`. paid() is a foreach with an if and a `yield`; revenue() loops over paid($orders)."
         }
     ]
 }

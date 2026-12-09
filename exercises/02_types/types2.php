@@ -19,4 +19,5 @@ $input = '21'; // imagine this came from a form or a query string
 $result = double($input);
 
 // ---- checks: no need to change anything below this line ----
+assert_same('21', $input);
 assert_same(42, $result);
