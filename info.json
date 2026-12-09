@@ -1,0 +1,230 @@
+{
+    "exercises": [
+        {
+            "name": "intro1",
+            "dir": "00_intro",
+            "hint": "Nothing to fix here. In watch mode, press n to continue.",
+            "starts_passing": true
+        },
+        {
+            "name": "intro2",
+            "dir": "00_intro",
+            "hint": "Every statement ends with a semicolon. PHP reports the line where it got confused, which is usually the line after the actual mistake."
+        },
+        {
+            "name": "variables1",
+            "dir": "01_variables",
+            "hint": "Variable names are case-sensitive and PHP does not check them up front. Reading a variable that was never assigned gives a warning and the value null. Look closely at the spelling."
+        },
+        {
+            "name": "variables2",
+            "dir": "01_variables",
+            "hint": "Use `const NAME = value;` at the top level of the file. Constants have no `$`."
+        },
+        {
+            "name": "variables3",
+            "dir": "01_variables",
+            "hint": "Arrays are copied on assignment. `$b = &$a;` makes $b another name for the same value."
+        },
+        {
+            "name": "variables4",
+            "dir": "01_variables",
+            "hint": "The null coalescing operator `??` gives a fallback when the left side is not set or null: `$value = $array['key'] ?? 'default';`"
+        },
+        {
+            "name": "types1",
+            "dir": "02_types",
+            "hint": "`==` converts both sides to a common type before comparing, so null == 0 and '0' == 0 are true. `===` also requires the types to be equal."
+        },
+        {
+            "name": "types2",
+            "dir": "02_types",
+            "hint": "Cast the string explicitly: `(int) $input`. Without strict_types PHP would silently convert it for you; with strict_types you have to say what you mean."
+        },
+        {
+            "name": "types3",
+            "dir": "02_types",
+            "hint": "A `?` in front of a type makes it nullable: `?string` means string or null."
+        },
+        {
+            "name": "types4",
+            "dir": "02_types",
+            "hint": "`/` gives a float when the division is not exact. Round up with ceil(), which also returns a float, and cast the result: `(int) ceil(...)`."
+        },
+        {
+            "name": "strings1",
+            "dir": "03_strings",
+            "hint": "Variables are only interpolated inside double quotes. Single-quoted strings are literal."
+        },
+        {
+            "name": "strings2",
+            "dir": "03_strings",
+            "hint": "You need three functions: trim() removes surrounding whitespace, strtolower() lowercases, and str_replace(' ', '-', ...) swaps the spaces."
+        },
+        {
+            "name": "strings3",
+            "dir": "03_strings",
+            "hint": "%s is a string placeholder, %d an integer and %.2f a float with two decimals. The format you need is '%s: EUR %.2f'."
+        },
+        {
+            "name": "strings4",
+            "dir": "03_strings",
+            "hint": "strpos() returns a position (an int, possibly 0) or false, never true. PHP 8 added str_starts_with(), str_ends_with() and str_contains(), which return a bool."
+        },
+        {
+            "name": "arrays1",
+            "dir": "04_arrays",
+            "hint": "`$array[] = $value;` appends to the end of an array."
+        },
+        {
+            "name": "arrays2",
+            "dir": "04_arrays",
+            "hint": "foreach can give you the key as well: `foreach ($array as $key => $value)`."
+        },
+        {
+            "name": "arrays3",
+            "dir": "04_arrays",
+            "hint": "array_filter() keeps the elements for which the callback returns true, but it also keeps their original keys. Wrap it in array_values() to get a clean list, then array_map()."
+        },
+        {
+            "name": "arrays4",
+            "dir": "04_arrays",
+            "hint": "Destructure with `[$x, $y] = $point;`. Inside an array literal, `...$array` unpacks all elements of $array in place."
+        },
+        {
+            "name": "arrays5",
+            "dir": "04_arrays",
+            "hint": "The callback must return a negative number, zero or a positive number. The spaceship operator does exactly that: `$a['age'] <=> $b['age']`."
+        },
+        {
+            "name": "match1",
+            "dir": "05_control_flow",
+            "hint": "Unlike switch, match throws an UnhandledMatchError when no arm matches. Add a `default => ...` arm."
+        },
+        {
+            "name": "loops1",
+            "dir": "05_control_flow",
+            "hint": "The first condition that matches wins. 15 is divisible by 3, so it never reaches the check for 15. Test the most specific case first."
+        },
+        {
+            "name": "loops2",
+            "dir": "05_control_flow",
+            "hint": "Loop by reference: `foreach ($prices as &$price)`. Afterwards $price still points at the last element, so it is good practice to `unset($price);` after the loop."
+        },
+        {
+            "name": "functions1",
+            "dir": "06_functions",
+            "hint": "Give the parameter a default value: `string $greeting = 'Hello'`."
+        },
+        {
+            "name": "functions2",
+            "dir": "06_functions",
+            "hint": "`int ...$numbers` collects all remaining arguments into an array of ints."
+        },
+        {
+            "name": "functions3",
+            "dir": "06_functions",
+            "hint": "An anonymous `function` has its own scope. Import outside variables with `function (int $n) use ($factor): int { ... }`."
+        },
+        {
+            "name": "functions4",
+            "dir": "06_functions",
+            "hint": "`strtoupper(...)` (with three literal dots) creates a Closure from the function. For the second one, an arrow function captures outside variables automatically: fn (int $p): int => ..."
+        },
+        {
+            "name": "classes1",
+            "dir": "07_classes",
+            "hint": "Put a visibility keyword in front of a constructor parameter and PHP declares and assigns the property for you: `public int $x`."
+        },
+        {
+            "name": "classes2",
+            "dir": "07_classes",
+            "hint": "Inside a method, properties are always reached through `$this->`. A bare `$balance` is just a local variable."
+        },
+        {
+            "name": "classes3",
+            "dir": "07_classes",
+            "hint": "Static members belong to the class, so there is no $this. Use `self::$last`."
+        },
+        {
+            "name": "classes4",
+            "dir": "07_classes",
+            "hint": "A readonly property can only be set once, in the constructor. Don't change the object: return a new one, `new Money($this->cents + $other->cents)`."
+        },
+        {
+            "name": "interfaces1",
+            "dir": "08_oop",
+            "hint": "A class has to declare it: `final class Circle implements Shape`. Having the right methods is not enough."
+        },
+        {
+            "name": "inheritance1",
+            "dir": "08_oop",
+            "hint": "Dog must implement every abstract method of Animal: add `public function sound(): string { return 'Woof'; }`."
+        },
+        {
+            "name": "traits1",
+            "dir": "08_oop",
+            "hint": "Pull a trait into a class with `use Greets;` inside the class body."
+        },
+        {
+            "name": "statics1",
+            "dir": "08_oop",
+            "hint": "`self` always means the class where the code is written. `static` means the class the method was called on. Change both the return type and the `new`."
+        },
+        {
+            "name": "enums1",
+            "dir": "09_enums",
+            "hint": "A backed enum looks like: `enum Status: string { case Draft = 'draft'; ... }`."
+        },
+        {
+            "name": "enums2",
+            "dir": "09_enums",
+            "hint": "In an enum method `$this` is the current case, which works nicely with match: `match ($this) { self::Hearts, self::Diamonds => 'red', ... }`. For unknown input, from() throws while tryFrom() returns null."
+        },
+        {
+            "name": "exceptions1",
+            "dir": "10_errors",
+            "hint": "Wrap the call: `try { return parse_age($input); } catch (InvalidArgumentException) { return $default; }`."
+        },
+        {
+            "name": "exceptions2",
+            "dir": "10_errors",
+            "hint": "An exception class can be empty: `final class InsufficientFunds extends RuntimeException {}`."
+        },
+        {
+            "name": "exceptions3",
+            "dir": "10_errors",
+            "hint": "`try { ... } finally { ... }`: the finally block runs whether the try block returns normally or throws."
+        },
+        {
+            "name": "nullsafe1",
+            "dir": "11_modern_php",
+            "hint": "`?->` stops and gives null as soon as the left side is null: `$user?->address?->city`."
+        },
+        {
+            "name": "generators1",
+            "dir": "11_modern_php",
+            "hint": "A function that contains `yield` becomes a generator. Loop from $from down to 1 and `yield $i;` each time. Remove the `return []`."
+        },
+        {
+            "name": "json1",
+            "dir": "11_modern_php",
+            "hint": "json_decode() gives objects and returns null on invalid input unless you tell it otherwise: `json_decode($json, true, flags: JSON_THROW_ON_ERROR)`."
+        },
+        {
+            "name": "datetime1",
+            "dir": "11_modern_php",
+            "hint": "DateTimeImmutable never changes: modify() returns a new object. Return that one."
+        },
+        {
+            "name": "namespaces1",
+            "dir": "12_namespaces",
+            "hint": "Import the class at the top of the second block with `use App\\Billing\\Invoice;`, or write the full name: `new \\App\\Billing\\Invoice(...)`."
+        },
+        {
+            "name": "quiz1",
+            "dir": "13_quiz",
+            "hint": "subtotal(): cents * quantity. add(): throw an InvalidArgumentException when $quantity < 1; if $this->items[$name] already exists, add its quantity to the new one. total(): array_sum() over array_map() of the subtotals. names(): array_keys(), then sort() (which sorts in place)."
+        }
+    ]
+}

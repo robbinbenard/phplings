@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+// classes3
+//
+// Static properties and methods belong to the class itself, not to an
+// instance of it.
+
+final class IdGenerator
+{
+    private static int $last = 0;
+
+    public static function next(): int
+    {
+        return ++self::$last;
+    }
+}
+
+// ---- checks: no need to change anything below this line ----
+assert_same(1, IdGenerator::next());
+assert_same(2, IdGenerator::next());

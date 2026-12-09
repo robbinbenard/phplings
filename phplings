@@ -1,0 +1,18 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+if (PHP_VERSION_ID < 80200) {
+    fwrite(STDERR, 'phplings requires PHP 8.2 or newer, you are running ' . PHP_VERSION . ".\n");
+    exit(1);
+}
+
+spl_autoload_register(static function (string $class): void {
+    $prefix = 'Phplings\\';
+    if (str_starts_with($class, $prefix)) {
+        require __DIR__ . '/src/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+    }
+});
+
+exit((new Phplings\Cli(__DIR__))->run(array_slice($argv, 1)));

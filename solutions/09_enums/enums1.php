@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+// enums1
+//
+// An enum is a type with a fixed set of values. A "backed" enum also gives
+// every case a string or int value, handy for databases and JSON.
+
+enum Status: string
+{
+    case Draft = 'draft';
+    case Published = 'published';
+}
+
+// ---- checks: no need to change anything below this line ----
+assert_same('draft', Status::Draft->value);
+assert_same(Status::Published, Status::from('published'));
+assert_same(2, count(Status::cases()));
