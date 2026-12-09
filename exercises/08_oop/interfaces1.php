@@ -24,6 +24,7 @@ final class Rectangle implements Shape
     }
 }
 
+// TODO: Circle has an area() method, but it is not a Shape yet.
 final class Circle
 {
     public function __construct(private float $radius)

@@ -5,7 +5,10 @@ declare(strict_types=1);
 // variables4
 //
 // Reading an array key that does not exist is a warning. The null coalescing
-// operator `??` is the idiomatic way to supply a default instead.
+// operator `??` supplies a default instead: it gives the left side when that
+// exists and is not null, and the right side otherwise.
+//
+//   $name = $form['name'] ?? 'guest';
 
 $config = ['host' => 'localhost'];
 

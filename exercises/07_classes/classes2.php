@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 // classes2
 //
-// Private properties can only be touched from inside the class.
+// Private properties can only be touched from inside the class. Inside a
+// method, reach the object's own properties through `$this`:
+//
+//   $this->count += 1;
+//
+// A bare `$count` would just be a local variable of that method.
 
 final class BankAccount
 {
@@ -12,6 +17,7 @@ final class BankAccount
 
     public function deposit(int $amount): void
     {
+        // TODO: change the property, not a local variable.
         $balance += $amount;
     }
 

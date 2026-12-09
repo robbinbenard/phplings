@@ -4,18 +4,21 @@ declare(strict_types=1);
 
 // functions5
 //
-// Functions are values. `name(...)` turns an existing function into a
-// Closure, and arrow functions capture the variables around them by value
-// without needing `use`.
-
-$upper = strtoupper(...);
+// An arrow function is a short closure for a single expression. It sees the
+// variables around it without needing `use`:
+//
+//   $greeting = 'Hi';
+//   $greet = fn (string $name): string => "$greeting, $name";
+//   $greet('Ada');   // 'Hi, Ada'
+//
+// You will use them a lot with functions such as array_map(), which calls a
+// function on every element of an array.
 
 $discount = 10;
 
 $apply = fn (int $price): int => $price - $discount;
 
 // ---- checks: no need to change anything below this line ----
-assert_true($upper instanceof Closure);
-assert_same(['A', 'B'], array_map($upper, ['a', 'b']));
 assert_true($apply instanceof Closure);
+assert_same(90, $apply(100));
 assert_same([90, 40], array_map($apply, [100, 50]));

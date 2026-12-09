@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 function has_setting(array $profile, string $key): bool
 {
+    // TODO: a key whose value is null counts too.
     return isset($profile[$key]);
 }
 

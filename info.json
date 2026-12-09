@@ -24,7 +24,7 @@
         {
             "name": "variables3",
             "dir": "01_variables",
-            "hint": "intdiv($seconds, 3600) gives the whole hours. $seconds % 3600 is what is left after taking those out; intdiv() that by 60 for the minutes. The leftover seconds are $seconds % 60. Plain `/` would give floats like 1.03."
+            "hint": "Full bags: intdiv($apples, $perBag). Apples left over: $apples % $perBag."
         },
         {
             "name": "variables4",
@@ -69,7 +69,7 @@
         {
             "name": "if2",
             "dir": "03_control_flow",
-            "hint": "The first condition that matches wins. 15 is divisible by 3, so it never reaches the check for 15. Test the most specific case first."
+            "hint": "The first condition that is true wins. 15 divides by 3, so fizzbuzz(15) stops at the \"Fizz\" check. Test for 15 first."
         },
         {
             "name": "match1",
@@ -84,10 +84,15 @@
         {
             "name": "loops2",
             "dir": "03_control_flow",
-            "hint": "Before adding, `if ($reading < 0) { continue; }` and `if ($reading === 0) { break; }`."
+            "hint": "`for ($i = 1; $i <= $n; $i++) { $result *= $i; }`. For 0 the loop does not run at all, and $result stays 1."
         },
         {
             "name": "loops3",
+            "dir": "03_control_flow",
+            "hint": "Before adding, `if ($reading < 0) { continue; }` and `if ($reading === 0) { break; }`."
+        },
+        {
+            "name": "loops4",
             "dir": "03_control_flow",
             "hint": "Loop by reference: `foreach ($prices as &$price)`. Afterwards $price still points at the last element, so it is good practice to `unset($price);` after the loop."
         },
@@ -114,7 +119,12 @@
         {
             "name": "functions5",
             "dir": "04_functions",
-            "hint": "`strtoupper(...)` (with three literal dots) creates a Closure from the function. For the second one, an arrow function captures outside variables automatically: fn (int $p): int => ..."
+            "hint": "`$apply = fn (int $price): int => $price - $discount;`"
+        },
+        {
+            "name": "functions6",
+            "dir": "04_functions",
+            "hint": "`$upper = strtoupper(...);` with three literal dots."
         },
         {
             "name": "strings1",
@@ -169,20 +179,25 @@
         {
             "name": "arrays5",
             "dir": "06_arrays",
-            "hint": "array_filter() keeps the elements for which the callback returns true, but it also keeps their original keys. Wrap it in array_values() to get a clean list, then array_map()."
+            "hint": "An even number leaves nothing over when divided by 2: `$n % 2 === 0`. Filter with that, then wrap the result in array_values(): `array_values(array_filter($numbers, fn (int $n): bool => ...))`."
         },
         {
             "name": "arrays6",
             "dir": "06_arrays",
-            "hint": "Destructure with `[$x, $y] = $point;`. Inside an array literal, `...$array` unpacks all elements of $array in place."
+            "hint": "`array_map(fn (string $name): string => $name[0], $names)`."
         },
         {
             "name": "arrays7",
             "dir": "06_arrays",
-            "hint": "asort() sorts by value and keeps the keys. ksort() sorts by key. Neither returns the sorted array, so don't assign their result: just call them."
+            "hint": "Destructure with `[$x, $y] = $point;`. Inside an array literal, `...$array` unpacks all elements of $array in place."
         },
         {
             "name": "arrays8",
+            "dir": "06_arrays",
+            "hint": "asort() sorts by value and keeps the keys. ksort() sorts by key. Neither returns the sorted array, so don't assign their result: just call them."
+        },
+        {
+            "name": "arrays9",
             "dir": "06_arrays",
             "hint": "The callback must return a negative number, zero or a positive number. The spaceship operator does exactly that: `$a['age'] <=> $b['age']`."
         },
@@ -254,7 +269,12 @@
         {
             "name": "enums2",
             "dir": "09_enums",
-            "hint": "In an enum method `$this` is the current case, which works nicely with match: `match ($this) { self::Hearts, self::Diamonds => 'red', ... }`. For unknown input, from() throws while tryFrom() returns null."
+            "hint": "Return a match on $this: `match ($this) { self::Hearts, self::Diamonds => 'red', self::Clubs, self::Spades => 'black' }`."
+        },
+        {
+            "name": "enums3",
+            "dir": "09_enums",
+            "hint": "Swap from() for tryFrom(), and the return type ?Suit already allows the null."
         },
         {
             "name": "exceptions1",

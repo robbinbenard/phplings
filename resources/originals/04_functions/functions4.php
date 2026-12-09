@@ -4,11 +4,19 @@ declare(strict_types=1);
 
 // functions4
 //
-// Functions do not see the variables around them. A closure written with
-// `function` has to import what it needs with `use`.
+// A function without a name, stored in a variable, is a closure. Like any
+// function it does not see the variables around it; list the ones it needs
+// after `use`:
+//
+//   $greeting = 'Hi';
+//   $greet = function (string $name) use ($greeting): string {
+//       return "$greeting, $name";
+//   };
+//   $greet('Ada');   // 'Hi, Ada'
 
 $factor = 3;
 
+// TODO: let the closure use $factor.
 $triple = function (int $number): int {
     return $number * $factor;
 };

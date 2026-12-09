@@ -5,7 +5,10 @@ declare(strict_types=1);
 // variables2
 //
 // A constant is a name for a value that never changes. Constants are written
-// without a `$`, by convention in UPPER_CASE.
+// without a `$`, by convention in UPPER_CASE:
+//
+//   const MAX_SIZE = 10;
+//   echo MAX_SIZE;   // 10
 
 const MAX_ATTEMPTS = 3;
 

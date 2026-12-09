@@ -64,14 +64,14 @@ In the order you meet them:
 | `00_intro`        | how phplings works, syntax errors                                     |
 | `01_variables`    | variables, constants, arithmetic operators, `??`                      |
 | `02_types`        | `===`, strict types, nullable and union types, truthiness, floats     |
-| `03_control_flow` | `if`/`elseif`, `match`, `while`, `foreach`, `break`/`continue`        |
-| `04_functions`    | defaults, named arguments, variadics, references, closures            |
+| `03_control_flow` | `if`/`elseif`, `match`, `while`, `for`, `foreach`, `break`/`continue` |
+| `04_functions`    | defaults, named arguments, variadics, references, closures, `fn`     |
 | `05_strings`      | quotes, concatenation, string functions, `sprintf`, multibyte         |
 | `06_arrays`       | lists, maps, `isset`/`unset`, map/filter, destructuring, sorting      |
 | `quizzes`         | quiz1: functions, strings and arrays together                         |
 | `07_classes`      | constructor promotion, visibility, static, readonly, `__toString`, `?->` |
 | `08_oop`          | interfaces, abstract classes, `parent::`, traits, late static binding |
-| `09_enums`        | backed enums, enum methods                                            |
+| `09_enums`        | backed enums, enum methods, `from` vs `tryFrom`                       |
 | `10_errors`       | try/catch, custom exceptions, `finally`, `Error` vs `Exception`, chaining |
 | `quizzes`         | quiz2: classes and exceptions together                                |
 | `11_stdlib`       | JSON, `DateTimeImmutable`, generators                                 |

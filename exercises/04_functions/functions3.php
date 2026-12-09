@@ -6,8 +6,10 @@ declare(strict_types=1);
 //
 // Arguments are passed by value: the function gets its own copy, even of an
 // array, and changes to that copy are lost when it returns. Put a `&` in
-// front of a parameter to pass it by reference instead: the function then
-// works on the caller's own variable.
+// front of a parameter to pass it by reference instead, so the function works
+// on the caller's own variable:
+//
+//   function reset_counter(int &$counter): void { $counter = 0; }
 //
 // Returning a new value is usually clearer, but you will meet references in
 // built-in functions such as sort(), which sorts the array you hand it.

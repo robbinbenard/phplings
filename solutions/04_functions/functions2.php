@@ -4,7 +4,13 @@ declare(strict_types=1);
 
 // functions2
 //
-// A variadic parameter accepts any number of arguments.
+// A variadic parameter, written with `...`, accepts any number of arguments
+// and collects them into an array:
+//
+//   function shout(string ...$words): string { ... }
+//
+//   shout('hi', 'there');   // $words is ['hi', 'there']
+//   shout();                // $words is []
 
 function sum(int ...$numbers): int
 {

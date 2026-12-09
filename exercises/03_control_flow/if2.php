@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 // if2
 //
-// The order of your conditions matters.
+// FizzBuzz: a number divisible by 3 gives "Fizz", by 5 gives "Buzz", by both
+// gives "FizzBuzz", and any other number gives itself. `$n % 3 === 0` means
+// "$n divides by 3 with nothing left over".
+//
+// The first condition that is true wins, so the order of your conditions
+// matters.
 
+// TODO: fizzbuzz(15) should give "FizzBuzz".
 function fizzbuzz(int $n): string
 {
     if ($n % 3 === 0) {
@@ -21,11 +27,9 @@ function fizzbuzz(int $n): string
     return (string) $n;
 }
 
-$output = [];
-for ($i = 1; $i <= 15; $i++) {
-    $output[] = fizzbuzz($i);
-}
-
 // ---- checks: no need to change anything below this line ----
-assert_same('1 2 Fizz 4 Buzz', implode(' ', array_slice($output, 0, 5)));
-assert_same('FizzBuzz', $output[14]);
+assert_same('1', fizzbuzz(1));
+assert_same('Fizz', fizzbuzz(9));
+assert_same('Buzz', fizzbuzz(10));
+assert_same('FizzBuzz', fizzbuzz(15));
+assert_same('FizzBuzz', fizzbuzz(30));

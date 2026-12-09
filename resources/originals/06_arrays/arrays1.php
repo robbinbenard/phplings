@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 // arrays1
 //
-// A PHP array with consecutive keys 0, 1, 2, ... is a list.
+// An array with the keys 0, 1, 2, ... in order is called a list. `[] =`
+// appends a value to the end:
+//
+//   $numbers = [1, 2];
+//   $numbers[] = 3;   // [1, 2, 3]
 
 $fruits = ['apple', 'banana'];
 

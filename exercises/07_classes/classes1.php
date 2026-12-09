@@ -4,11 +4,21 @@ declare(strict_types=1);
 
 // classes1
 //
-// Constructor promotion: a constructor parameter with a visibility keyword
-// becomes a property automatically.
+// Constructor promotion: a constructor parameter with a visibility keyword in
+// front of it becomes a property, assigned automatically:
+//
+//   final class User
+//   {
+//       public function __construct(public string $name)
+//       {
+//       }
+//   }
+//
+//   (new User('Ada'))->name;   // 'Ada'
 
 final class Point
 {
+    // TODO: turn $x and $y into public properties.
     public function __construct(int $x, int $y)
     {
     }

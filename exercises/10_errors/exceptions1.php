@@ -4,7 +4,14 @@ declare(strict_types=1);
 
 // exceptions1
 //
-// An exception travels up the call stack until something catches it.
+// An exception travels up the call stack until something catches it. Code
+// that might throw goes in a try block, the handling in a catch block:
+//
+//   try {
+//       $user = find_user($id);
+//   } catch (NotFound $e) {
+//       $user = null;
+//   }
 
 function parse_age(string $input): int
 {

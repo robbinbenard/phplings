@@ -5,6 +5,9 @@ declare(strict_types=1);
 // nullsafe1
 //
 // The nullsafe operator `?->` saves you a pile of `if ($x !== null)` checks.
+// When the left side is null it stops, and the whole chain gives null:
+//
+//   $order?->customer?->name   // null if $order or its customer is null
 
 final class Address
 {

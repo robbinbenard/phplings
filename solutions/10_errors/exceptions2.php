@@ -5,7 +5,12 @@ declare(strict_types=1);
 // exceptions2
 //
 // Your own exception classes let callers catch exactly the failure they can
-// handle, and nothing else.
+// handle, and nothing else. They usually extend one of PHP's own exception
+// classes and need no body at all:
+//
+//   final class NotFound extends RuntimeException
+//   {
+//   }
 
 final class InsufficientFunds extends RuntimeException
 {

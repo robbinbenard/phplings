@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 class Model
 {
+    // TODO: User::create() should give a User, Model::create() a Model.
     public static function create(): self
     {
         return new self();

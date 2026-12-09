@@ -4,28 +4,29 @@ declare(strict_types=1);
 
 // variables3
 //
-// Besides + - and *, PHP has % (the remainder of a division) and ** (power).
-// The / operator gives a float whenever the division is not exact, so 7 / 2
-// is 3.5. intdiv() divides and keeps only the whole part, as an int.
+// Dividing whole numbers has a catch. The / operator gives a float whenever
+// the result is not whole: 7 / 2 is 3.5. Even 6 / 2 gives the float 3.0
+// rather than the int 3, which matters because 3.0 === 3 is false.
 //
-// Compound assignment saves some typing: `$x += 5` is short for
-// `$x = $x + 5`, and `$x++` adds one. You will use those in the loops later.
+// Two operators stay with whole numbers:
+//
+//   intdiv(7, 2)   is 3   how many times 2 fits in 7, as an int
+//   7 % 2          is 1   what is left over after that
 
 /**
- * Splits a number of seconds into whole hours, minutes and seconds.
+ * Packs apples into bags of $perBag.
  *
- * @return array{int, int, int}
+ * @return array{int, int} the number of full bags, and the apples left over
  */
-function split_duration(int $seconds): array
+function pack_apples(int $apples, int $perBag): array
 {
-    $hours = intdiv($seconds, 3600);
-    $minutes = intdiv($seconds % 3600, 60);
-    $rest = $seconds % 60;
+    $bags = intdiv($apples, $perBag);
+    $leftover = $apples % $perBag;
 
-    return [$hours, $minutes, $rest];
+    return [$bags, $leftover];
 }
 
 // ---- checks: no need to change anything below this line ----
-assert_same([1, 2, 5], split_duration(3725));
-assert_same([0, 1, 30], split_duration(90));
-assert_same([2, 0, 0], split_duration(7200));
+assert_same([3, 2], pack_apples(17, 5));
+assert_same([2, 0], pack_apples(10, 5));
+assert_same([0, 4], pack_apples(4, 6));

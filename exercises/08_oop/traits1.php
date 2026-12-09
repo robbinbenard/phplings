@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 // traits1
 //
-// A trait is a bundle of methods that you can mix into any class.
+// A trait is a bundle of methods that you can mix into any class by writing
+// `use TraitName;` inside the class body. The methods then work as if they
+// were written in the class itself.
 
 trait Greets
 {
@@ -16,6 +18,8 @@ trait Greets
 
 final class Person
 {
+    // TODO: give Person the methods of Greets.
+
     public function __construct(private string $name)
     {
     }

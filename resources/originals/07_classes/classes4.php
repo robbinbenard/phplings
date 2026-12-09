@@ -15,6 +15,7 @@ final class Money
 
     public function add(Money $other): Money
     {
+        // TODO: return a new Money instead of changing this one.
         $this->cents += $other->cents;
 
         return $this;

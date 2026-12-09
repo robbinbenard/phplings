@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 // datetime1
 //
-// Prefer DateTimeImmutable over DateTime. Its methods never change the
-// object you call them on, they return a new one. Which means you have to
-// use what they return.
+// Prefer DateTimeImmutable over DateTime. Its methods never change the object
+// you call them on, they return a new one. Which means you have to use what
+// they return:
+//
+//   $tomorrow = $today->modify('+1 day');   // $today itself is unchanged
 
 function due_date(DateTimeImmutable $start, int $days): DateTimeImmutable
 {

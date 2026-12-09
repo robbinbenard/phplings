@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 // strings4
 //
-// sprintf() builds a string from a format with placeholders. It is the
-// easiest way to control how numbers are shown.
+// sprintf() fills the placeholders in a format with the arguments after it.
+// It is the easiest way to control how numbers are shown:
+//
+//   sprintf('%s is %d', 'Ada', 36)   'Ada is 36'   %s string, %d integer
+//   sprintf('%.2f', 2.5)             '2.50'        float with 2 decimals
+//   sprintf('%d%%', 50)              '50%'         %% is a literal %
 
 function price_label(string $product, float $price): string
 {

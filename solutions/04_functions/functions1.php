@@ -4,8 +4,16 @@ declare(strict_types=1);
 
 // functions1
 //
-// Parameters can have default values, and arguments can be passed by name,
-// in any order.
+// A parameter can have a default value, used when the caller leaves that
+// argument out:
+//
+//   function tax(int $cents, int $percent = 21): int { ... }
+//
+//   tax(1000);      // $percent is 21
+//   tax(1000, 9);   // $percent is 9
+//
+// Arguments can also be passed by name, in any order:
+// tax(percent: 9, cents: 1000).
 
 function greet(string $name, string $greeting = 'Hello'): string
 {

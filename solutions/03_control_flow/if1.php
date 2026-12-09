@@ -4,8 +4,16 @@ declare(strict_types=1);
 
 // if1
 //
-// if / elseif / else runs the first branch whose condition is true, and
-// skips the rest. Comparisons: < <= > >= === !==
+// if / elseif / else runs the first branch whose condition is true and skips
+// the rest. Comparisons: < <= > >= === !==
+//
+//   if ($age >= 18) {
+//       $ticket = 'adult';
+//   } elseif ($age >= 12) {
+//       $ticket = 'teen';
+//   } else {
+//       $ticket = 'child';
+//   }
 
 /**
  * Shipping costs, in cents:

@@ -4,21 +4,27 @@ declare(strict_types=1);
 
 // arrays5
 //
-// array_filter() and array_map() replace many hand-written loops. Arrow
-// functions (`fn ($x) => ...`) keep the callbacks short.
+// array_filter() keeps the elements for which a function returns true:
+//
+//   array_filter([5, 12, 30], fn (int $n): bool => $n > 10)
+//   // [1 => 12, 2 => 30]
+//
+// Look at the keys: array_filter() keeps the original ones, so the result
+// is no longer a list. array_values() numbers the elements from 0 again:
+//
+//   array_values([1 => 12, 2 => 30])   // [12, 30]
 
 /**
- * Returns the squares of the even numbers.
- *
  * @param list<int> $numbers
  * @return list<int>
  */
-function even_squares(array $numbers): array
+function evens(array $numbers): array
 {
-    // TODO: keep only the even numbers, then square them.
+    // TODO: keep only the even numbers, as a list.
     return $numbers;
 }
 
 // ---- checks: no need to change anything below this line ----
-assert_same([4, 16], even_squares([1, 2, 3, 4]));
-assert_same([], even_squares([1, 3]));
+assert_same([2, 4], evens([1, 2, 3, 4]));
+assert_same([8], evens([7, 8]));
+assert_same([], evens([1, 3]));

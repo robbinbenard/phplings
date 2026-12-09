@@ -5,8 +5,13 @@ declare(strict_types=1);
 // arrays4
 //
 // explode() splits a string into an array, implode() joins an array into a
-// string, and in_array() checks whether a value is in an array. Give
-// in_array() `true` as its third argument, so that it compares with ===
+// string, and in_array() checks whether a value is in an array:
+//
+//   explode(' ', 'a b c')             ['a', 'b', 'c']
+//   implode('-', ['a', 'b'])          'a-b'
+//   in_array('b', ['a', 'b'], true)   true
+//
+// Give in_array() `true` as its third argument, so that it compares with ===
 // instead of ==.
 
 /**

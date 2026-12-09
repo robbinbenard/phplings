@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 // exceptions3
 //
-// Cleanup has to happen even when things go wrong. That is what `finally`
-// is for.
+// Cleanup has to happen even when things go wrong. A finally block runs
+// after the try block, whether that returned normally or threw:
+//
+//   try {
+//       return $file->read();
+//   } finally {
+//       $file->close();
+//   }
 
 final class Lock
 {

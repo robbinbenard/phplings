@@ -6,6 +6,8 @@ declare(strict_types=1);
 //
 // A return type is a promise. This function promises a string, but for an
 // unknown id it wants to return null.
+//
+// A `?` in front of a type allows null as well: `?int` means "an int or null".
 
 function find_username(int $id): string
 {

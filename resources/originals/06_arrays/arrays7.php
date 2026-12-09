@@ -4,23 +4,24 @@ declare(strict_types=1);
 
 // arrays7
 //
-// PHP has a sort function for every taste. All of them sort the array you
-// pass in place (by reference) and return true, not the sorted array.
+// Two bits of syntax that make working with arrays pleasant. Destructuring
+// takes an array apart into variables, and the spread operator `...` unpacks
+// one array into another:
 //
-//   sort()  / rsort()   by value, low to high / high to low; drops the keys
-//   asort() / arsort()  by value, but every key stays with its value
-//   ksort() / krsort()  by key
+//   [$first, $second] = ['a', 'b'];   // $first is 'a', $second is 'b'
+//   $more = [...$list, 4];            // every element of $list, then 4
 
-$scores = ['ada' => 36, 'bob' => 30, 'cy' => 25];
+$point = [3, 4];
 
-// TODO: sort by score, lowest first, but keep the names.
-sort($scores);
+// TODO: destructure $point into $x and $y.
 
-$prices = ['tea' => 200, 'coffee' => 250, 'cake' => 400];
+$first = [1, 2];
+$second = [3, 4];
 
-// TODO: sort by product name.
-$prices = sort($prices);
+// TODO: use the spread operator so that $all becomes [1, 2, 3, 4].
+$all = [$first, $second];
 
 // ---- checks: no need to change anything below this line ----
-assert_same(['cy' => 25, 'bob' => 30, 'ada' => 36], $scores);
-assert_same(['cake' => 400, 'coffee' => 250, 'tea' => 200], $prices);
+assert_same(3, $x);
+assert_same(4, $y);
+assert_same([1, 2, 3, 4], $all);

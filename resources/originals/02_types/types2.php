@@ -5,8 +5,14 @@ declare(strict_types=1);
 // types2
 //
 // Every exercise starts with `declare(strict_types=1);`. With that line PHP
-// no longer converts scalar arguments for you: passing a string where an int
-// is declared is a TypeError.
+// no longer converts arguments for you: passing a string where an int is
+// declared is a TypeError.
+//
+// To convert a value on purpose, cast it: put the type in brackets in front.
+//
+//   (int) '42'      42
+//   (string) 42     '42'
+//   (float) '1.5'   1.5
 
 function double(int $number): int
 {

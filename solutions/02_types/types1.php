@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 // types1
 //
-// PHP has two equality operators. `==` juggles types before comparing, `===`
-// compares type and value. You almost always want `===`.
+// PHP has two equality operators. `==` converts both sides to the same type
+// before comparing, which leads to surprises; `===` compares type and value.
+// You almost always want `===`.
+//
+//   0 == '0'    true        0 === '0'    false
+//   0 == null   true        0 === null   false
+//
+// (The type `mixed` below means: any type at all.)
 
 function is_zero(mixed $value): bool
 {

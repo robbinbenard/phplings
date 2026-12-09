@@ -5,8 +5,13 @@ declare(strict_types=1);
 // strings2
 //
 // The `.` operator glues strings together, and `.=` appends to a string
-// variable. `+` is for numbers only: on two strings that are not numbers it
-// throws a TypeError.
+// variable:
+//
+//   $greeting = 'Hello' . ', ' . $name;
+//   $greeting .= '!';
+//
+// `+` is for numbers only: on two strings that are not numbers it throws a
+// TypeError.
 
 function full_name(string $first, string $last): string
 {
